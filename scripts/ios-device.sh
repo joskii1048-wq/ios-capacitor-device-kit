@@ -30,7 +30,7 @@ test ! -e "$app/_CodeSignature"
 test -f "$app/Assets.car"
 test -f "$app/capacitor.config.json"
 diff -qr ios/App/App/public "$app/public"
-xcrun lipo -verify_arch arm64 "$exe"
+xcrun lipo "$exe" -verify_arch arm64
 xcrun vtool -show-build "$exe"
 file "$exe"
 ipa="$out/Luma-$version.ipa"
