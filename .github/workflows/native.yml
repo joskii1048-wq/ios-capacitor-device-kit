@@ -1,0 +1,32 @@
+name: Native device shell
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Use the latest available Xcode 26
+        run: |
+          XCODE=$(find /Applications -maxdepth 1 -name "Xcode_26*.app" | sort -V | tail -1)
+          if test -n "$XCODE"; then echo "DEVELOPER_DIR=$XCODE/Contents/Developer" >> "$GITHUB_ENV"; fi
+      - name: Fetch pinned native plugins
+        run: npm ci --no-fund --no-audit --ignore-scripts
+      - name: Build unsigned iPhoneOS release and check Payload
+        run: bash scripts/ios-device.sh
+      - name: Store the unsigned shell as a draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = false
+          gh release create "ipa-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" artifacts/*.ipa --draft \
+            --target "$GITHUB_SHA" --title "iPhoneOS native shell" --notes "Unsigned iOS arm64 device build."
+
+

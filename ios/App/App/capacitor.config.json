@@ -1,0 +1,16 @@
+{
+	"appId": "app.luma.messenger",
+	"appName": "Luma",
+	"webDir": "dist",
+	"loggingBehavior": "none",
+	"ios": {
+		"contentInset": "never"
+	},
+	"packageClassList": [
+		"AppPlugin",
+		"CAPCameraPlugin",
+		"FilesystemPlugin",
+		"KeyboardPlugin",
+		"SharePlugin"
+	]
+}
