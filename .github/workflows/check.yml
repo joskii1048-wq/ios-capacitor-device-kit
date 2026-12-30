@@ -1,0 +1,14 @@
+name: Xcode toolchain
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  toolchain:
+    runs-on: macos-26
+    timeout-minutes: 2
+    steps:
+      - name: Check iPhoneOS SDK and Swift
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun swift --version
